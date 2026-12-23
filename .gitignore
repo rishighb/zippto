@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# Large reproducible artifacts (auto-built by `python 02_clean_data.py` or on first boot of app.py)
+clean_data/zippto.db
+clean_data/orders_clean.csv
