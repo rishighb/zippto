@@ -333,7 +333,7 @@ def main():
             title="Row Reconciliation: 340,249 Raw Rows → 316,981 Clean Delivered Orders",
             height=330, margin=dict(t=40, b=20, l=20, r=20), yaxis_title="Rows",
         )
-        st.plotly_chart(fig_clean, use_container_width=True)
+        st.plotly_chart(fig_clean, width="stretch")
     with s1_r:
         st.markdown(
             "**Four data traps that would break a naive analysis:**\n"
@@ -389,7 +389,7 @@ def main():
             totals={"marker": {"color": "#1565C0"}},
         ))
         fig_wf.update_layout(title="Contribution Margin Waterfall (Filtered, ₹/Order)", height=360, margin=dict(t=40, b=20, l=20, r=20), yaxis_title="₹ per order")
-        st.plotly_chart(fig_wf, use_container_width=True)
+        st.plotly_chart(fig_wf, width="stretch")
 
     with right:
         hr = df_f.groupby(["hour_ist", "hour_band"], as_index=False).agg(
@@ -407,7 +407,7 @@ def main():
             yaxis2=dict(title="Var CM / Order (₹)", overlaying="y", side="right", rangemode="tozero"),
             legend=dict(orientation="h", y=1.1),
         )
-        st.plotly_chart(fig_hr, use_container_width=True)
+        st.plotly_chart(fig_hr, width="stretch")
 
     # Side-by-side comparison table within current city/week/arm filters
     comp_rows = []
@@ -431,7 +431,7 @@ def main():
             "Refund %": round(kk["refund_rate"], 2), "On-Time %": round(kk["ontime_pct"], 2),
             "Repeat 2+ %": round(kk["repeat_rate"], 2),
         })
-    st.dataframe(pd.DataFrame(comp_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(comp_rows), width="stretch", hide_index=True)
 
     st.caption(
         f"**Refund sensitivity (current filter):** Baseline = ₹{kpi['cm_po']:.2f}/order | "
@@ -474,7 +474,7 @@ def main():
 
     col_a, col_b = st.columns([1.2, 1])
     with col_a:
-        st.dataframe(city_df, use_container_width=True, hide_index=True)
+        st.dataframe(city_df, width="stretch", hide_index=True)
     with col_b:
         fig_c = px.bar(
             city_df, x="City", y="Orders / SN", color="CM / Ord (₹)",
@@ -484,7 +484,7 @@ def main():
         fig_c.add_hline(y=47.2, line_dash="dash", line_color="#C62828", annotation_text="Break-even (blended: 47.2)")
         fig_c.add_hline(y=37.1, line_dash="dot", line_color="#1565C0", annotation_text="Break-even (@₹25 fee: 37.1)")
         fig_c.update_layout(height=320, margin=dict(t=40, b=20, l=20, r=20))
-        st.plotly_chart(fig_c, use_container_width=True)
+        st.plotly_chart(fig_c, width="stretch")
 
     drill_city = st.selectbox("Drill down into individual night-enabled stores:", ["All Cities"] + all_cities, index=0)
     sn_drill = store_nights[store_nights["week_num"].isin(post_w["week_num"].unique())].copy()
@@ -510,7 +510,7 @@ def main():
 
     sd_l, sd_r = st.columns([1.1, 1.2])
     with sd_l:
-        st.dataframe(sdf, use_container_width=True, hide_index=True, height=290)
+        st.dataframe(sdf, width="stretch", hide_index=True, height=290)
     with sd_r:
         fig_s = px.bar(
             sdf, x="Store", y="CM / Ord (₹)", color="City",
@@ -519,7 +519,7 @@ def main():
         )
         fig_s.add_hline(y=0, line_color="#212121")
         fig_s.update_layout(height=290, margin=dict(t=40, b=20, l=20, r=20))
-        st.plotly_chart(fig_s, use_container_width=True)
+        st.plotly_chart(fig_s, width="stretch")
 
     st.success(
         "**Takeaway:** **Bengaluru** (`45.0` ord/sn, `−₹1.77/ord`; store `SBEN01` already `+₹0.25/ord`) and **Mumbai** (`40.1` ord/sn, `−₹9.41/ord`) "
@@ -554,7 +554,7 @@ def main():
         fig_w.add_annotation(x="W1", y=wk_df.loc[0, "Free Delivery"], text=f"W1: +{wk_df.loc[0, 'Lift %']:.1f}%", showarrow=True, ay=-26, font=dict(color="#2E7D32"))
         fig_w.add_annotation(x="W8", y=wk_df.loc[7, "Free Delivery"], text=f"W8: {wk_df.loc[7, 'Lift %']:+.2f}% (p=0.99)", showarrow=True, ay=-30, font=dict(color="#C62828"))
         fig_w.update_layout(title="Night Orders per Assigned User (W1 → W8)", height=340, margin=dict(t=40, b=20, l=20, r=20), yaxis_title="Orders / user", legend=dict(orientation="h", y=1.1))
-        st.plotly_chart(fig_w, use_container_width=True)
+        st.plotly_chart(fig_w, width="stretch")
     with ex_r:
         fig_ci = go.Figure()
         fig_ci.add_scatter(
@@ -564,7 +564,7 @@ def main():
         )
         fig_ci.add_hline(y=0, line_dash="dash", line_color="#212121")
         fig_ci.update_layout(title="Weekly Lift (Free − Control) With 95% CI", height=340, margin=dict(t=40, b=20, l=20, r=20), yaxis_title="Orders / user (T − C)")
-        st.plotly_chart(fig_ci, use_container_width=True)
+        st.plotly_chart(fig_ci, width="stretch")
 
     em1, em2, em3, em4 = st.columns(4)
     em1.metric("Pooled 8-Wk Order Lift", "+14.85%", "0.7467 vs 0.6501 (p=1.6e-10)", delta_color="off")
@@ -573,7 +573,7 @@ def main():
     em4.metric("Night Var CM / User (T − C)", f"₹{t_cm_pu - c_cm_pu:+.2f}", "95% CI [−₹14.16, −₹10.80]", delta_color="off")
 
     with st.expander("View weekly numbers & randomization / balance checks"):
-        st.dataframe(wk_df.round(4), use_container_width=True, hide_index=True)
+        st.dataframe(wk_df.round(4), width="stretch", hide_index=True)
         st.markdown(
             "- **SRM check:** `21,098` (50.23%) vs `20,902` (49.77%), `χ² = 0.915`, `p = 0.339` — pass.\n"
             "- **Pre-launch balance:** Orders/user (`p = 0.826`), GMV (`p = 0.534`), CM (`p = 0.484`), AOV (`p = 0.138`), city mix (`χ² = 2.41`) all pass. "
@@ -636,7 +636,7 @@ def main():
         tot_fc, lo_fc, hi_fc = fut["ctrl_scaled_orders"].sum(), fut["ctrl_lo_95"].sum(), fut["ctrl_hi_95"].sum()
 
     fig_fc.update_layout(height=320, margin=dict(t=20, b=20, l=20, r=20), yaxis_title="Daily night orders")
-    st.plotly_chart(fig_fc, use_container_width=True)
+    st.plotly_chart(fig_fc, width="stretch")
     st.success(
         f"**Takeaway:** No statistically proven day-order halo (`+0.033`, `p = 0.275`; DiD `+0.039`, `p = 0.125`), and night ops carry higher friction "
         f"(1.65× cancels, 1.50× refunds, median delivery 13 min vs 9 min day). Both forecast models converge to **~{tot_fc/28:.0f} night orders/day** "
@@ -702,7 +702,7 @@ def main():
                 try:
                     with sqlite3.connect(f"file:{DB_PATH.as_posix()}?mode=ro", uri=True) as conn:
                         res = pd.read_sql_query(cleaned, conn)
-                    st.dataframe(res, use_container_width=True, hide_index=True)
+                    st.dataframe(res, width="stretch", hide_index=True)
                     st.caption(f"Returned {len(res):,} row(s).")
                 except Exception as exc:
                     st.error(f"Query error: {exc}")
@@ -754,7 +754,7 @@ def main():
             title="8-Week Night Contribution Margin by Policy Choice (₹)",
             height=350, margin=dict(t=40, b=30, l=20, r=20), yaxis_title="Net CM (₹)",
         )
-        st.plotly_chart(fig_sc, use_container_width=True)
+        st.plotly_chart(fig_sc, width="stretch")
     with fc_r:
         st.markdown(
             "### Final Verdict\n"
